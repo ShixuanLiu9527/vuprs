@@ -17,7 +17,7 @@ This document summarizes the hardware resources, communication and debug interfa
 | Chip | Model | Description |
 | :--- | :--- | :--- |
 | Main controller | `RK3568` | Manufactured in `2024`, `C` revision |
-| FPGA | `XC7A100T-2FGG484` | —— |
+| FPGA | `XC7A100T-2FGG484` | - |
 | ADC | `AD760BSTZ` | Maximum sampling frequency `200 kHz` |
 | Wireless connectivity | `6223E-UUD` | `RTL8723DU` internally, `2.4GHz` |
 
