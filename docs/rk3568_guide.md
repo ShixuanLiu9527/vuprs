@@ -1,99 +1,103 @@
-# RK3568 使用手册 / RK3568 Guide
+# RK3568 Guide
 
-[← 返回项目主页](../README.md)
+[← Back to home](../README.md)
 
-除了烧录固件, `RK3568` 的操作均在串口终端实现, 请使用 `MobaXterm` 并正确设置并连接串口.
+<p align="center">
+  <b>English</b> &nbsp;|&nbsp; <a href="./rk3568_guide_cn.md">简体中文</a>
+</p>
 
-## 1. 烧录固件或更新 `Loader`
+Except for firmware flashing, all `RK3568` operations are performed in the serial terminal. Please use `MobaXterm` and configure and connect the serial port correctly.
 
-**Step 1**: 给板子断电;  
-**Step 2**: 使用 `USB` 线连接板子的 `USB3-OTG0` 和主机任意 `USB` 口;  
-**Step 3**: 打开 `Rockchip` 烧录工具;  
-**Step 4**: 按住板子上的 `Recovery` 按钮, 在该按钮不松开的情况下, 给板子上电;  
-**Step 5**: 当烧录工具提示发现一个 `Loader` 设备时, 松开 `Recovery` 按钮, 即可选择烧录 `image`, `boot`, `rootfs`, `U-Boot` 等镜像.
+## 1. Flashing Firmware or Updating the `Loader`
 
-## 2. 修改 `DDR` 最高频率
+**Step 1**: Power off the board;  
+**Step 2**: Use a `USB` cable to connect the board's `USB3-OTG0` to any `USB` port on the host;  
+**Step 3**: Open the `Rockchip` flashing tool;  
+**Step 4**: Hold down the `Recovery` button on the board and, without releasing it, power on the board;  
+**Step 5**: When the flashing tool reports that a `Loader` device has been found, release the `Recovery` button, and you can then select images such as `image`, `boot`, `rootfs`, `U-Boot` to flash.
 
-在 `SDK` 整体编译前, 需要修改芯片设备树, 将原始的最高频率修改为新的最高频率, 这些频率取值不能随意选取, 必须和 `rkbin/bin` 中的几个描述文件对应.  
-然后, 在 `rkbin/RKBOOT//RK3568MINIALL.ini` 中将 `Path1` 和 `FlashData` 指向的 `rkbin/bin` 下的对应 `bin` 文件.
+## 2. Changing the Maximum `DDR` Frequency
 
-## 3. `DDR` 眼图测试
+Before building the entire `SDK`, you need to modify the chip device tree, changing the original maximum frequency to the new maximum frequency. These frequency values cannot be chosen arbitrarily; they must correspond to the description files in `rkbin/bin`.  
+Then, in `rkbin/RKBOOT//RK3568MINIALL.ini`, point `Path1` and `FlashData` to the corresponding `bin` files under `rkbin/bin`.
 
-`U-Boot` 中集成了 `Rockchip` 眼图测试工具, 在正确烧录固件后, 请按照以下方式使用这个工具:
+## 3. `DDR` Eye Diagram Test
 
-**Step 1**: 板子进系统后, 按住键盘 `Ctrl+C` 组合键不放, 然后按下板子上的 `ARM-RESET` 按键, 此时板子会重启, 等待板子重启并停留在 `U-Boot` 界面, 当板子打印 `<INTERRUPT>` 时松开 `Ctrl+C` 组合键, 此时板子已经停留在 `U-Boot`;  
-**Step 2**: 在 `U-Boot` 中, 运行 `ddr_dq_eye` 指令, 此时 `RK3568` 会在 `DDR` 的最高频率下测试信号眼图, 并输出结果.
+`U-Boot` integrates the `Rockchip` eye diagram test tool. After the firmware has been flashed correctly, use this tool as follows:
 
-当前 `DDR` 眼图测试结果如下:
+**Step 1**: After the board boots into the system, hold down the `Ctrl+C` key combination and then press the `ARM-RESET` button on the board. The board will restart; wait for the board to restart and stay in the `U-Boot` interface. When the board prints `<INTERRUPT>`, release the `Ctrl+C` key combination; the board is now staying in `U-Boot`;  
+**Step 2**: In `U-Boot`, run the `ddr_dq_eye` command. The `RK3568` will then test the signal eye diagram at the maximum `DDR` frequency and output the results.
 
-| `DDR` 频率 | 最小读取眼宽 | 最小写入眼宽 | 此频率下 `Rockchip` 官方规定的最小眼宽 |
+The current `DDR` eye diagram test results are as follows:
+
+| `DDR` frequency | Minimum read eye width | Minimum write eye width | `Rockchip` official minimum eye width at this frequency |
 | :--- | :---: | :---: | :--- |
 | `1560 MHz` | `52` | `48` | Limitation:  `25` - read, `24` - write |
 | `920 MHz` | `71` | `56` | Limitation:  `30` - read, `29` - write |
 
-## 4. `PCIe` 接口测试
+## 4. `PCIe` Interface Test
 
-与 `FPGA` 通信的 `PCIe` 接口使用的是 `Xilinx XDMA`, 截止到 `2025` 年 `8` 月, `XDMA` 的驱动仍然只支持 `x86-64 bit` 架构的 `CPU`, 因此官方驱动不能直接用于本项目.  
-为了在 `RK3568` 上使用 `XDMA`, 这里使用了有关开发者修改后的 `XDMA` 驱动, 其中主要修改了 `long` 等数据类型并增加了一些程序补丁, 使该驱动在 `ARM` 架构下读写与 `x86` 架构下读写结果相同. 驱动来源:
+The `PCIe` interface used to communicate with the `FPGA` uses `Xilinx XDMA`. As of August `2025`, the `XDMA` driver still only supports `x86-64 bit` CPU architectures, so the official driver cannot be used directly in this project.  
+To use `XDMA` on the `RK3568`, a `XDMA` driver modified by the relevant developer is used. The main changes are to data types such as `long` and the addition of some program patches, so that the driver's read and write results under the `ARM` architecture are the same as those under the `x86` architecture. Driver source:
 
 [Saturn](https://github.com/laurencebarker/Saturn.git)
 
-进入 `linuxdriver` 目录即可看到驱动源码.  
-拿到驱动后, 在虚拟机下修改 `tools/Makefile` 和 `xdma/Makefile`, 指定 `Linux` 内核源码路径和架构, 交叉编译器等即可 `make` 编译.  
-将编译好的驱动拉到板子里, 运行 `tests/.load_driver.sh` 挂载驱动 (请确认 `RK3568` 的设备树中已经开启了 `pcie3x2` 控制器), 然后运行 `tests/.run_test.sh` 测试读写, 运行 `tests/.perform_hwcount.sh` 可以测试读写速度.  
-当前 `PCIe` 接口的实测最高读写速度如下 (向下取整):
+Enter the `linuxdriver` directory to see the driver source code.  
+After obtaining the driver, modify `tools/Makefile` and `xdma/Makefile` in the virtual machine, specifying the `Linux` kernel source path, architecture, cross compiler, etc., and then run `make` to build.  
+Copy the compiled driver to the board and run `tests/.load_driver.sh` to load the driver (please confirm that the `pcie3x2` controller has been enabled in the `RK3568` device tree), then run `tests/.run_test.sh` to test reads and writes, and run `tests/.perform_hwcount.sh` to test the read and write speed.  
+The current measured maximum read and write speeds of the `PCIe` interface are as follows (rounded down):
 
 ```text
 Host to Card (H2C): 810 MB/s
 Card to Host (C2H): 710 MB/s
 ```
 
-读写速度与传输字节数对应关系如下图所示:
+The relationship between read and write speed and the number of transferred bytes is shown in the figure below:
 
 <p align="center">
-  <img src="images/PCIeBandwidth.png" alt="板内PCIe实测数据" style="width:500px; height:auto;" />
+  <img src="images/PCIeBandwidth.png" alt="Measured on-board PCIe data" style="width:500px; height:auto;" />
 </p>
 
-该接口理论最大带宽为 `1 GB/s`.
+The theoretical maximum bandwidth of this interface is `1 GB/s`.
 
-## 5. 千兆以太网测速
+## 5. Gigabit Ethernet Throughput Test
 
-请按照以下方式对千兆以太网进行测试.
+Please test the Gigabit Ethernet as follows.
 
-**Step 1**: 用网线连接板子和主机, 注意网线至少选择 `CAT6` 及以上标准的;  
-**Step 2**: 通过 `ipconfig` 和 `ifconfig` 分别检查主机和板子的 `IP` 地址. 注意两个设备的网段必须相同, 如果不同请通过以下命令修改板子的 `IP` 地址配置:
+**Step 1**: Connect the board and the host with an Ethernet cable; note that the cable must be at least `CAT6` or higher standard;  
+**Step 2**: Check the `IP` addresses of the host and the board with `ipconfig` and `ifconfig` respectively. Note that the two devices must be on the same subnet; if they are not, change the board's `IP` address configuration with the following command:
 
 ```bash
 ifconfig eth0 <IP address> netmask <net mask> up
 ```
 
-例如:
+For example:
 
 ```bash
 ifconfig eth0 169.254.100.138 netmask 255.255.0.0 up
 ```
 
-完成后验证板子和主机是否可以 `ping` 通, 如果主机与板子在同一子网但是无法 `ping` 通, 可以检查主机防火墙等设置.  
-**Step 3**: 在主机侧打开监听程序:
+Afterwards, verify that the board and the host can `ping` each other. If the host and the board are on the same subnet but cannot `ping` each other, check settings such as the host firewall.  
+**Step 3**: Open the listening program on the host side:
 
 ```bash
 iperf3 -s
 ```
 
-**Step 4**: 在板子侧运行测试应用程序:
+**Step 4**: Run the test application on the board side:
 
 ```bash
 iperf3 -c <master IP> -t <total time> -i <info time>
 ```
 
-例如:
+For example:
 
 ```bash
 iperf3 -c 169.254.100.138 -t 600 -i 10
 ```
 
-代表测试 `600` 秒, 每隔 `10` 秒打印一次测试结果.  
-当前以太网接口的实测读写速度如下:
+This means testing for `600` seconds and printing the test result every `10` seconds.  
+The current measured read and write speeds of the Ethernet interface are as follows:
 
 ```text
 Slave to Master: 970 Mbps
@@ -101,37 +105,40 @@ Master to Slave: 970 Mbps
 ```
 
 <p align="center">
-  <img src="images/ethernet_h2c.png" alt="以太网 Slave to Master 测速" width="45%" />
-  <img src="images/ethernet_c2h.png" alt="以太网 Master to Slave 测速" width="45%" />
+  <img src="images/ethernet_h2c.png" alt="Ethernet Slave to Master throughput test" width="45%" />
+  <img src="images/ethernet_c2h.png" alt="Ethernet Master to Slave throughput test" width="45%" />
 </p>
 
-## 6. 连接 `WIFI`
+## 6. Connecting to `WIFI`
 
-板子搭载了一个 `RTL8723DU` 模块, 硬件上只连接了 `WIFI` 端口, 请按照以下步骤连接 `WIFI`:
+The board carries an `RTL8723DU` module, and only the `WIFI` port is connected in hardware. Please follow the steps below to connect to `WIFI`:
 
-**Step 1**: 确认板子的 `WIFI` 天线是否连接, 如果没有连接天线, 需要使用 `2.4G`, `IPEX-1` 规格的天线连接到板子上的 `WIFI-ANT`;  
-**Step 2**: 在系统中使用如下命令扫描存在的 `WIFI`:
+**Step 1**: Confirm whether the board's `WIFI` antenna is connected. If no antenna is connected, use a `2.4G`, `IPEX-1` antenna and connect it to the `WIFI-ANT` on the board;  
+**Step 2**: Scan for existing `WIFI` networks in the system with the following command:
 
 ```bash
 nmcli dev wifi list
 ```
 
-**Step 3**: 通过以下命令连接存在的 `WIFI`:
+**Step 3**: Connect to an existing `WIFI` network with the following command:
 
 ```bash
 nmcli dev wifi connect <SSID> password <password>
 ```
 
-例如:
+For example:
 
 ```bash
 nmcli dev wifi connect ChinaNet-c6vw password 3141592653
 ```
 
-这个 `WIFI` 很慢, 主要用来拉取代码.
+This `WIFI` connection is very slow and is mainly used for pulling code.
 
-**断开 `WIFI`**:
+**Disconnecting from `WIFI`**:
 
 ```bash
 nmcli dev disconnect wlan0
 ```
+
+---
+shixuanliu2025

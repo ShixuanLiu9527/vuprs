@@ -44,9 +44,9 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system for
 
 | Document | Content |
 | :--- | :--- |
-| [Hardware Manual](./docs/hardware_manual.md) | Board resources, interfaces, ADC pinout and design notes (中文) |
-| [RK3568 Guide](./docs/rk3568_guide.md) | Firmware flashing, DDR, PCIe, Ethernet and Wi-Fi (中文) |
-| [FPGA Guide](./docs/fpga_guide.md) | JTAG connection, Vivado workflow and design diagrams (中文) |
+| [Hardware Manual](./docs/hardware_manual.md) | Board resources, interfaces, ADC pinout and design notes |
+| [RK3568 Guide](./docs/rk3568_guide.md) | Firmware flashing, DDR, PCIe, Ethernet and Wi-Fi |
+| [FPGA Guide](./docs/fpga_guide.md) | JTAG connection, Vivado workflow and design diagrams |
 | [Server Build & Usage](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/build_and_usage.md) | Build, deploy and run the board-side server |
 | [Network Protocol](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/protocol_cmd.md) | Control commands, error codes and payload layouts |
 | [FPGA Tool Manual](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/ug-fpga-tool.md) | Register and memory debug over XDMA |
@@ -68,4 +68,4 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system for
 Design files: [schematic](./docs/VUPRS-Schematic.pdf) · [PCB](./docs/VUPRS-PCB.pdf) · [microphone array](./docs/VUPRS-Mic-Array.pdf)
 
 ---
-_Shixuan Liu 2025_
+shixuanliu2025

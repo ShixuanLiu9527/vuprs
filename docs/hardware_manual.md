@@ -1,117 +1,124 @@
-# 硬件手册 / Hardware Manual
+# Hardware Manual
 
-[← 返回项目主页](../README.md)
+[← Back to home](../README.md)
 
-本文档整理 VUPRS 异构高速数据处理模块的硬件资源, 通信与调试接口, 以及 ADC 模拟信号输入引脚定义.
+<p align="center">
+  <b>English</b> &nbsp;|&nbsp; <a href="./hardware_manual_cn.md">简体中文</a>
+</p>
 
-## 1. 模块硬件资源
+This document summarizes the hardware resources, communication and debug interfaces, and ADC analog signal input pin definitions of the VUPRS heterogeneous high-speed data processing module.
 
-### 1.1 主要芯片
+## 1. Module Hardware Resources
 
-**主要芯片型号**
+### 1.1 Main Chips
 
-| 芯片 | 型号 | 说明 |
+**Main chip models**
+
+| Chip | Model | Description |
 | :--- | :--- | :--- |
-| 主控芯片 | `RK3568` | `2024` 年生产, `C` 版芯片 |
+| Main controller | `RK3568` | Manufactured in `2024`, `C` revision |
 | FPGA | `XC7A100T-2FGG484` | —— |
-| ADC | `AD760BSTZ` | 最大采样频率 `200 kHz` |
-| 无线连接 | `6223E-UUD` | 内部为 `RTL8723DU`, `2.4GHz` |
+| ADC | `AD760BSTZ` | Maximum sampling frequency `200 kHz` |
+| Wireless connectivity | `6223E-UUD` | `RTL8723DU` internally, `2.4GHz` |
 
-**主要存储芯片型号**:
+**Main memory chip models**:
 
-| 存储器名称 | 型号 | 存储器类型与容量 |
+| Memory | Model | Memory type and capacity |
 | :--- | :--- | :--- |
-| `RK3568` 外挂 `SDRAM` | `K4U6E3S4AA-MGCL` | `LPDDR4X`, `16 GB` |
-| `RK3568` 外挂 `eMMC` | `KLMBG2JETD-B041` | `eMMC Flash`, `32 GB` |
-| `FPGA` 外挂 `SDRAM` | `NT5CC128M16IP-DI x2` | `DDR3L`, `512 MB` |
-| `FPGA` 固化配置 `Flash` | `W25Q128JVEQ` | `SPI Flash`, `128 MB` |
+| `RK3568` external `SDRAM` | `K4U6E3S4AA-MGCL` | `LPDDR4X`, `16 GB` |
+| `RK3568` external `eMMC` | `KLMBG2JETD-B041` | `eMMC Flash`, `32 GB` |
+| `FPGA` external `SDRAM` | `NT5CC128M16IP-DI x2` | `DDR3L`, `512 MB` |
+| `FPGA` configuration `Flash` | `W25Q128JVEQ` | `SPI Flash`, `128 MB` |
 
-### 1.2 通信接口
+### 1.2 Communication Interfaces
 
-| 接口类型 | 控制主机 | 说明 |
+| Interface type | Host controller | Description |
 | :--- | :--- | :--- |
-| `USB3.0` | `RK3568` | 有 `USB3-OTG0` 和 `USB3-HOST1` `2` 个接口引出 |
-| `USB2.0` | `RK3568` | 只有 `USB2-HOST3` 引出 |
-| `M.2 NVMe SSD (PCIe 2.0 Lane 1, 2230)` | `RK3568` | 支持 `2230` `PCIe` 接口 `SSD` 内存条 |
-| `Ethernet IEEE 802.3ab` | `RK3568` | 千兆 `RJ45` 接口以太网 |
-| `PCIe 3.0 Lane 2` | `RK3568` & `FPGA` | 由于 `FPGA` 侧只支持 `PCIe 2.0`, 因此此通信接口降速到 `PCIe 2.0` 标准, 理论最大带宽 `1 GB/s` |
+| `USB3.0` | `RK3568` | Two interfaces exposed: `USB3-OTG0` and `USB3-HOST1` |
+| `USB2.0` | `RK3568` | Only `USB2-HOST3` is exposed |
+| `M.2 NVMe SSD (PCIe 2.0 Lane 1, 2230)` | `RK3568` | Supports `2230` `PCIe` `SSD` modules |
+| `Ethernet IEEE 802.3ab` | `RK3568` | Gigabit `RJ45` Ethernet interface |
+| `PCIe 3.0 Lane 2` | `RK3568` & `FPGA` | Since the `FPGA` side only supports `PCIe 2.0`, this interface is downgraded to the `PCIe 2.0` standard, with a theoretical maximum bandwidth of `1 GB/s` |
 
-### 1.3 调试接口
+### 1.3 Debug Interfaces
 
-| 接口类型 | 控制主机 | 说明 |
+| Interface type | Host controller | Description |
 | :--- | :--- | :--- |
-| `USB2.0 Debug UART` | `RK3568` | 在 `RK3568` 的所有启动阶段, 这个接口的波特率均为 `115200 Baud` |
-| `TYPE-C 3.1 JTAG` | `FPGA` | 用于 `VIVADO` 调试 `FPGA` 设备, 使用的是 `USB` 转 `JTAG` 方案 |
+| `USB2.0 Debug UART` | `RK3568` | During all boot stages of the `RK3568`, the baud rate of this interface is `115200 Baud` |
+| `TYPE-C 3.1 JTAG` | `FPGA` | Used by `VIVADO` to debug the `FPGA` device; uses a `USB`-to-`JTAG` solution |
 
-### 1.4 `ADC` 模拟信号输入接口
+### 1.4 `ADC` Analog Signal Input Interface
 
-板子的模拟信号通过最右侧 `PCIe x8` 接口输入, 这里 `PCIe` 接口只是当作排线使用.  
-这个 `PCIe x8` 接口共有 `2` 列, 每列 `49` 个引脚, 硬件设计时每一行的 `2` 个引脚都是短接在一起的, 这些引脚从上到下对应的连接如下:
+The analog signals of the board are input through the rightmost `PCIe x8` connector; here the `PCIe` connector is used only as a ribbon cable connector.  
+This `PCIe x8` connector has `2` columns with `49` pins each. In the hardware design, the `2` pins in each row are shorted together. From top to bottom, these pins correspond to the following connections:
 
-| 引脚编号 | 接口信号名称 | 电流方向 | 说明 |
+| Pin number | Interface signal name | Current direction | Description |
 | :---: | :--- | :---: | :--- |
-| `A1`-`B1` | `AGND` | --- | 模拟信号地 |
-| `A2`-`B2` | `+12V VCCA` | `O` | 模拟电源 `+12V` |
-| `A3`-`B3` | `+12V VCCA` | `O` | 模拟电源 `+12V` |
-| `A4`-`B4` | `AGND` | --- | 模拟信号地 |
-| `A5`-`B5` | `AGND` | --- | 模拟信号地 |
-| `A6`-`B6` | `-12V VCCA` | `O` | 模拟电源 `-12V` |
-| `A7`-`B7` | `-12V VCCA` | `O` | 模拟电源 `-12V` |
-| `A8`-`B8` | `AGND` | --- | 模拟信号地 |
-| `A9`-`B9` | `AGND` | --- | 模拟信号地 |
-| `A10`-`B10` | `+2V VCCA` | `O` | 模拟电源 `+2V` |
-| `A11`-`B11` | `+2V VCCA` | `O` | 模拟电源 `+2V` |
-| --- | --- | --- | `PCIe` 机械槽 |
-| --- | --- | --- | `PCIe` 机械槽 |
-| --- | --- | --- | `PCIe` 机械槽 |
-| `A12`-`B12` | `AGND` | --- | 模拟信号地 |
-| `A13`-`B13` | `AGND` | --- | 模拟信号地 |
-| `A14`-`B14` | `ADC-A channel 8` | `I` | `ADC-A` 通道 `8` |
-| `A15`-`B15` | `AGND` | --- | 模拟信号地 |
-| `A16`-`B16` | `ADC-A channel 7` | `I` | `ADC-A` 通道 `7` |
-| `A17`-`B17` | `AGND` | --- | 模拟信号地 |
-| `A18`-`B18` | `ADC-A channel 6` | `I` | `ADC-A` 通道 `6` |
-| `A19`-`B19` | `AGND` | --- | 模拟信号地 |
-| `A20`-`B20` | `ADC-A channel 5` | `I` | `ADC-A` 通道 `5` |
-| `A21`-`B21` | `AGND` | --- | 模拟信号地 |
-| `A22`-`B22` | `ADC-A channel 4` | `I` | `ADC-A` 通道 `4` |
-| `A23`-`B23` | `AGND` | --- | 模拟信号地 |
-| `A24`-`B24` | `ADC-A channel 3` | `I` | `ADC-A` 通道 `3` |
-| `A25`-`B25` | `AGND` | --- | 模拟信号地 |
-| `A26`-`B26` | `ADC-A channel 2` | `I` | `ADC-A` 通道 `2` |
-| `A27`-`B27` | `AGND` | --- | 模拟信号地 |
-| `A28`-`B28` | `ADC-A channel 1` | `I` | `ADC-A` 通道 `1` |
-| `A29`-`B29` | `AGND` | --- | 模拟信号地 |
-| `A30`-`B30` | `AGND` | --- | 模拟信号地 |
-| `A31`-`B31` | `ADC-B channel 8` | `I` | `ADC-B` 通道 `8` |
-| `A32`-`B32` | `AGND` | --- | 模拟信号地 |
-| `A33`-`B33` | `ADC-B channel 7` | `I` | `ADC-B` 通道 `7` |
-| `A34`-`B34` | `AGND` | --- | 模拟信号地 |
-| `A35`-`B35` | `ADC-B channel 6` | `I` | `ADC-B` 通道 `6` |
-| `A36`-`B36` | `AGND` | --- | 模拟信号地 |
-| `A37`-`B37` | `ADC-B channel 5` | `I` | `ADC-B` 通道 `5` |
-| `A38`-`B38` | `AGND` | --- | 模拟信号地 |
-| `A39`-`B39` | `ADC-B channel 4` | `I` | `ADC-B` 通道 `4` |
-| `A40`-`B40` | `AGND` | --- | 模拟信号地 |
-| `A41`-`B41` | `ADC-B channel 3` | `I` | `ADC-B` 通道 `3` |
-| `A42`-`B42` | `AGND` | --- | 模拟信号地 |
-| `A43`-`B43` | `ADC-B channel 2` | `I` | `ADC-B` 通道 `2` |
-| `A44`-`B44` | `AGND` | --- | 模拟信号地 |
-| `A45`-`B45` | `ADC-B channel 1` | `I` | `ADC-B` 通道 `1` |
-| `A46`-`B46` | `AGND` | --- | 模拟信号地 |
-| `A47`-`B47` | `AGND` | --- | 模拟信号地 |
-| `A48`-`B48` | `DGND` | --- | 数字信号地, 不可用于模拟系统 |
-| `A49`-`B49` | `Card PRSNT#` | `I` | 麦克风阵列插入检测引脚, 低电平有效 |
+| `A1`-`B1` | `AGND` | --- | Analog signal ground |
+| `A2`-`B2` | `+12V VCCA` | `O` | Analog supply `+12V` |
+| `A3`-`B3` | `+12V VCCA` | `O` | Analog supply `+12V` |
+| `A4`-`B4` | `AGND` | --- | Analog signal ground |
+| `A5`-`B5` | `AGND` | --- | Analog signal ground |
+| `A6`-`B6` | `-12V VCCA` | `O` | Analog supply `-12V` |
+| `A7`-`B7` | `-12V VCCA` | `O` | Analog supply `-12V` |
+| `A8`-`B8` | `AGND` | --- | Analog signal ground |
+| `A9`-`B9` | `AGND` | --- | Analog signal ground |
+| `A10`-`B10` | `+2V VCCA` | `O` | Analog supply `+2V` |
+| `A11`-`B11` | `+2V VCCA` | `O` | Analog supply `+2V` |
+| --- | --- | --- | `PCIe` mechanical slot |
+| --- | --- | --- | `PCIe` mechanical slot |
+| --- | --- | --- | `PCIe` mechanical slot |
+| `A12`-`B12` | `AGND` | --- | Analog signal ground |
+| `A13`-`B13` | `AGND` | --- | Analog signal ground |
+| `A14`-`B14` | `ADC-A channel 8` | `I` | `ADC-A` channel `8` |
+| `A15`-`B15` | `AGND` | --- | Analog signal ground |
+| `A16`-`B16` | `ADC-A channel 7` | `I` | `ADC-A` channel `7` |
+| `A17`-`B17` | `AGND` | --- | Analog signal ground |
+| `A18`-`B18` | `ADC-A channel 6` | `I` | `ADC-A` channel `6` |
+| `A19`-`B19` | `AGND` | --- | Analog signal ground |
+| `A20`-`B20` | `ADC-A channel 5` | `I` | `ADC-A` channel `5` |
+| `A21`-`B21` | `AGND` | --- | Analog signal ground |
+| `A22`-`B22` | `ADC-A channel 4` | `I` | `ADC-A` channel `4` |
+| `A23`-`B23` | `AGND` | --- | Analog signal ground |
+| `A24`-`B24` | `ADC-A channel 3` | `I` | `ADC-A` channel `3` |
+| `A25`-`B25` | `AGND` | --- | Analog signal ground |
+| `A26`-`B26` | `ADC-A channel 2` | `I` | `ADC-A` channel `2` |
+| `A27`-`B27` | `AGND` | --- | Analog signal ground |
+| `A28`-`B28` | `ADC-A channel 1` | `I` | `ADC-A` channel `1` |
+| `A29`-`B29` | `AGND` | --- | Analog signal ground |
+| `A30`-`B30` | `AGND` | --- | Analog signal ground |
+| `A31`-`B31` | `ADC-B channel 8` | `I` | `ADC-B` channel `8` |
+| `A32`-`B32` | `AGND` | --- | Analog signal ground |
+| `A33`-`B33` | `ADC-B channel 7` | `I` | `ADC-B` channel `7` |
+| `A34`-`B34` | `AGND` | --- | Analog signal ground |
+| `A35`-`B35` | `ADC-B channel 6` | `I` | `ADC-B` channel `6` |
+| `A36`-`B36` | `AGND` | --- | Analog signal ground |
+| `A37`-`B37` | `ADC-B channel 5` | `I` | `ADC-B` channel `5` |
+| `A38`-`B38` | `AGND` | --- | Analog signal ground |
+| `A39`-`B39` | `ADC-B channel 4` | `I` | `ADC-B` channel `4` |
+| `A40`-`B40` | `AGND` | --- | Analog signal ground |
+| `A41`-`B41` | `ADC-B channel 3` | `I` | `ADC-B` channel `3` |
+| `A42`-`B42` | `AGND` | --- | Analog signal ground |
+| `A43`-`B43` | `ADC-B channel 2` | `I` | `ADC-B` channel `2` |
+| `A44`-`B44` | `AGND` | --- | Analog signal ground |
+| `A45`-`B45` | `ADC-B channel 1` | `I` | `ADC-B` channel `1` |
+| `A46`-`B46` | `AGND` | --- | Analog signal ground |
+| `A47`-`B47` | `AGND` | --- | Analog signal ground |
+| `A48`-`B48` | `DGND` | --- | Digital signal ground, must not be used for the analog system |
+| `A49`-`B49` | `Card PRSNT#` | `I` | Microphone array insertion-detect pin, active low |
 
-**接口注意事项**
+**Interface notes**
 
-1. `A49`-`B49` 是麦克风阵列插入检测引脚, 当麦克风阵列信号插入 `PCIe` 接口时, 该引脚会被拉低, 表示 "已经插入", 同时板子上靠近接口的白色 `LED` 会点亮.  
-2. 为了实现插入检测功能, 麦克风阵列板端需要短接 `A48`-`B48` 和 `A49`-`B49`.  
-3. 在任何情况下都不要将 `A48`-`B48` 的 `DGND` 用于模拟系统, 这会破坏模拟信号的单点接地结构, 因此, 麦克风阵列板上只能使用 `AGND` 作为地.  
-4. 此接口输出的 `3` 个电源纹波约为 `30mV`, 纹波主频范围为 `40 kHz - 2.5 MHz`, 当 `ADC` 输入信号范围为 `+/- 10 V` 时, 每 `bit` 量化电压为 `0.3 mV`. 因此强烈建议在麦克风阵列板上对这 `3` 个电源进行滤波, 在这个频率范围内放置 `PSRR >= 40 dB` 的多级 `LC` 滤波网络.  
+1. `A49`-`B49` is the microphone array insertion-detect pin. When a microphone array signal is plugged into the `PCIe` connector, this pin is pulled low, indicating "inserted", and the white `LED` near the connector on the board lights up.  
+2. To implement the insertion-detect function, the microphone array board must short `A48`-`B48` and `A49`-`B49`.  
+3. Under no circumstances should the `DGND` of `A48`-`B48` be used for the analog system, as this would destroy the single-point grounding structure of the analog signal; therefore, only `AGND` may be used as ground on the microphone array board.  
+4. The `3` power supplies output by this connector have a ripple of about `30mV`, with the dominant ripple frequency ranging from `40 kHz` to `2.5 MHz`. When the `ADC` input signal range is `+/- 10 V`, the quantization voltage per `bit` is `0.3 mV`. It is therefore strongly recommended to filter these `3` power supplies on the microphone array board, using multi-stage `LC` filter networks with `PSRR >= 40 dB` in this frequency range.  
 
-## 2. 硬件设计文档
+## 2. Hardware Design Documents
 
-- [电路原理图 - 异构高速数据处理模块](./VUPRS-Schematic.pdf)
-- [PCB 图纸 - 异构高速数据处理模块](./VUPRS-PCB.pdf)
-- [电路原理图 - 麦克风阵列模块](./VUPRS-Mic-Array.pdf)
+- [Schematic - Heterogeneous High-Speed Data Processing Module](./VUPRS-Schematic.pdf)
+- [PCB Drawings - Heterogeneous High-Speed Data Processing Module](./VUPRS-PCB.pdf)
+- [Schematic - Microphone Array Module](./VUPRS-Mic-Array.pdf)
+
+---
+shixuanliu2025

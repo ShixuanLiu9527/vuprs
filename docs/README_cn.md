@@ -46,12 +46,12 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 
 | 文档 | 内容 |
 | :--- | :--- |
-| [硬件手册](./hardware_manual.md) | 板卡资源, 接口定义, ADC 引脚与设计说明 |
-| [RK3568 使用手册](./rk3568_guide.md) | 固件烧录, DDR, PCIe, 以太网与 WiFi |
-| [FPGA 使用手册](./fpga_guide.md) | JTAG 连接, Vivado 流程与设计框图 |
-| [服务器构建与使用](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/build_and_usage.md) | 板端服务器的编译, 部署与运行 |
-| [网络通信协议](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/protocol_cmd.md) | 控制命令, 错误码与数据帧格式 |
-| [FPGA 调试工具手册](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/ug-fpga-tool.md) | 通过 XDMA 读写寄存器与内存 |
+| [硬件手册](./hardware_manual_cn.md) | 板卡资源, 接口定义, ADC 引脚与设计说明 |
+| [RK3568 使用手册](./rk3568_guide_cn.md) | 固件烧录, DDR, PCIe, 以太网与 WiFi |
+| [FPGA 使用手册](./fpga_guide_cn.md) | JTAG 连接, Vivado 流程与设计框图 |
+| [服务器构建与使用](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/build_and_usage_cn.md) | 板端服务器的编译, 部署与运行 |
+| [网络通信协议](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/protocol_cmd_cn.md) | 控制命令, 错误码与数据帧格式 |
+| [FPGA 调试工具手册](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/ug-fpga-tool_cn.md) | 通过 XDMA 读写寄存器与内存 |
 
 ## 硬件
 
@@ -77,4 +77,4 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 ```
 
 ---
-_Shixuan Liu 2025_
+shixuanliu2025
