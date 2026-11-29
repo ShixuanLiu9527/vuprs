@@ -37,7 +37,7 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 
 | 仓库 | 职责 | 运行平台 |
 | :--- | :--- | :--- |
-| [vuprs&#8209;support](https://github.com/ShixuanLiu9527/vuprs-support.git) | 项目主页: 硬件设计文档, 板卡使用手册, FPGA 工程辅助资源与预编译产物 | —— |
+| [vuprs&#8209;support](https://github.com/ShixuanLiu9527/vuprs-support.git) | 项目主页: 硬件设计文档与板卡使用手册 | —— |
 | [vuprs&#8209;server](https://github.com/ShixuanLiu9527/vuprs-server.git) | 板端服务器: 采集控制, 信号处理, 故障识别与 TCP 服务 | `RK3568`&nbsp;(`ARM64`) |
 | [vuprs&#8209;fpga](https://github.com/ShixuanLiu9527/vuprs-fpga.git) | FPGA 工程与逻辑设计: 采集, 预延迟, 波束形成与 FIR 滤波器组 | `XC7A100T`&nbsp;(Artix&#8209;7) |
 | [vuprs&#8209;client](https://github.com/ShixuanLiu9527/vuprs-client.git) | 桌面客户端: 控制, BF/扫描实时显示, 录制与回放 | Windows&nbsp;(Qt&nbsp;6) |
@@ -72,8 +72,8 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 ## 仓库结构
 
 ```text
-├── doc/            # 手册, 设计图纸, 图片与中文 README
-└── misc/           # 预编译产物, FPGA 约束与 FT2232 EEPROM 工具
+├── docs/           # 手册, 设计图纸, 图片与中文 README
+└── LICENSE         # MIT License
 ```
 
 ---

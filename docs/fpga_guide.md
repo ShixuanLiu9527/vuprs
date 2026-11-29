@@ -7,7 +7,7 @@
 ## 1. 通过 `VIVADO` 连接 `FPGA`
 
 使用 `TYPE-C` 转 `USB` 线连接板子的 `TYPE-C FPGA JTAG` 口和主机任意 `USB` 口, `VIVADO` 即可识别设备.  
-板子使用的是 `FT2232` 的 `USB-JTAG` 方案, 因此在使用前需要配置 `FT2232` 的 `EEPROM`, 请使用 [misc/fpga-support/tools/FIDI_EEPROM_Download_Tool](../misc/fpga-support/tools/FIDI_EEPROM_Download_Tool) 下的工具进行配置 (使用说明见 [tools README](../misc/fpga-support/tools/README.md)).
+板子使用的是 `FT2232` 的 `USB-JTAG` 方案, 因此在使用前需要配置 `FT2232` 的 `EEPROM`, 请使用 [vuprs-fpga/jtag/FIDI_EEPROM_Download_Tool](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/jtag/FIDI_EEPROM_Download_Tool) 下的工具进行配置 (使用说明见 [jtag README](https://github.com/ShixuanLiu9527/vuprs-fpga/blob/main/jtag/README.md)).
 
 ## 2. `FPGA` 开发通用流程
 
@@ -57,6 +57,6 @@
 
 | 资源 | 说明 |
 | :--- | :--- |
-| [constraint/](../misc/fpga-support/constraint/) | `VIVADO` 约束文件 (`timing.xdc`, `vuprs_main.xdc`) |
-| [ddr/fixed_ddr3_pinout.ucf](../misc/fpga-support/ddr/fixed_ddr3_pinout.ucf) | `DDR3` 固定引脚配置 |
-| [tools/FIDI_EEPROM_Download_Tool/](../misc/fpga-support/tools/FIDI_EEPROM_Download_Tool/) | `FT2232` `EEPROM` 配置工具与 `bin` 文件 |
+| [vuprs-fpga/constrs](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/constrs) | `VIVADO` 约束文件 (`timing.xdc`, `vuprs_main.xdc`) |
+| [vuprs_ddr3_pinout.ucf](https://github.com/ShixuanLiu9527/vuprs-fpga/blob/main/constrs/vuprs_ddr3_pinout.ucf) | `DDR3` 固定引脚配置 |
+| [vuprs-fpga/jtag](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/jtag) | `FT2232` `EEPROM` 配置工具与 `bin` 文件 |

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./doc/README_cn.md">简体中文</a>
+  <b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a>
 </p>
 
 VUPRS is an under-vehicle acoustic fault localization and recognition system for high-speed trains. A **16-channel microphone array** picks up the acoustic signal under the vehicle body; an **XC7A100T (Artix-7) FPGA** performs deterministic acquisition, pre-delay, beamforming and FIR filtering; an **RK3568 (ARM64)** SoC estimates the spatial covariance, adapts the beamforming weights, runs **RKNN NPU** fault inference and serves clients over a single TCP port.
@@ -24,7 +24,7 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system for
 ## System Architecture
 
 <div align="center">
-  <img src="doc/images/structure.png" alt="VUPRS system architecture" style="width:800px; height:auto;" />
+  <img src="docs/images/structure.png" alt="VUPRS system architecture" style="width:800px; height:auto;" />
 </div>
 
 - [**FPGA side**](https://github.com/ShixuanLiu9527/vuprs-fpga.git) - multi-channel acquisition and the hardware beamforming chain.
@@ -35,7 +35,7 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system for
 
 | Repository | Responsibility | Platform |
 | :--- | :--- | :--- |
-| this&nbsp;repo | Project home: hardware docs, board manuals, FPGA resources and prebuilt artifacts | - |
+| this&nbsp;repo | Project home: hardware docs and board manuals | - |
 | [vuprs&#8209;server](https://github.com/ShixuanLiu9527/vuprs-server.git) | Board-side server: acquisition control, signal processing, fault recognition and TCP service | RK3568&nbsp;(ARM64) |
 | [vuprs&#8209;fpga](https://github.com/ShixuanLiu9527/vuprs-fpga.git) | FPGA RTL: acquisition, pre-delay, beamforming and FIR filter bank | XC7A100T&nbsp;(Artix&#8209;7) |
 | [vuprs&#8209;client](https://github.com/ShixuanLiu9527/vuprs-client.git) | Desktop client: control, real-time BF/scan display, recording and playback | Windows&nbsp;(Qt&nbsp;6) |
@@ -44,9 +44,9 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system for
 
 | Document | Content |
 | :--- | :--- |
-| [Hardware Manual](./doc/hardware_manual.md) | Board resources, interfaces, ADC pinout and design notes (中文) |
-| [RK3568 Guide](./doc/rk3568_guide.md) | Firmware flashing, DDR, PCIe, Ethernet and Wi-Fi (中文) |
-| [FPGA Guide](./doc/fpga_guide.md) | JTAG connection, Vivado workflow and design diagrams (中文) |
+| [Hardware Manual](./docs/hardware_manual.md) | Board resources, interfaces, ADC pinout and design notes (中文) |
+| [RK3568 Guide](./docs/rk3568_guide.md) | Firmware flashing, DDR, PCIe, Ethernet and Wi-Fi (中文) |
+| [FPGA Guide](./docs/fpga_guide.md) | JTAG connection, Vivado workflow and design diagrams (中文) |
 | [Server Build & Usage](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/build_and_usage.md) | Build, deploy and run the board-side server |
 | [Network Protocol](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/protocol_cmd.md) | Control commands, error codes and payload layouts |
 | [FPGA Tool Manual](https://github.com/ShixuanLiu9527/vuprs-server/blob/main/docs/ug-fpga-tool.md) | Register and memory debug over XDMA |
@@ -54,18 +54,18 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system for
 ## Hardware
 
 <div align="center">
-  <img src="doc/images/board.png" alt="Heterogeneous high-speed data processing module" style="width:1000px; height:auto;" />
+  <img src="docs/images/board.png" alt="Heterogeneous high-speed data processing module" style="width:1000px; height:auto;" />
   <br/>
   <em>Heterogeneous high-speed data processing module</em>
 </div>
 
 <div align="center">
-  <img src="doc/images/real-board.jpg" alt="Assembled VUPRS system" style="width:1000px; height:auto;" />
+  <img src="docs/images/real-board.jpg" alt="Assembled VUPRS system" style="width:1000px; height:auto;" />
   <br/>
   <em>Assembled VUPRS system</em>
 </div>
 
-Design files: [schematic](./doc/VUPRS-Schematic.pdf) · [PCB](./doc/VUPRS-PCB.pdf) · [microphone array](./doc/VUPRS-Mic-Array.pdf)
+Design files: [schematic](./docs/VUPRS-Schematic.pdf) · [PCB](./docs/VUPRS-PCB.pdf) · [microphone array](./docs/VUPRS-Mic-Array.pdf)
 
 ---
 _Shixuan Liu 2025_
