@@ -2,9 +2,7 @@
 
 [← 返回项目主页](./README_cn.md)
 
-<p align="center">
-  <a href="./hardware_manual.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="./hardware_manual.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
 本文档整理 VUPRS 异构高速数据处理模块的硬件资源, 通信与调试接口, 以及 ADC 模拟信号输入引脚定义.
 
@@ -121,4 +119,5 @@
 - [电路原理图 - 麦克风阵列模块](./VUPRS-Mic-Array.pdf)
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

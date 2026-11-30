@@ -2,9 +2,7 @@
 
 [← Back to home](../README.md)
 
-<p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./hardware_manual_cn.md">简体中文</a>
-</p>
+<b>English</b> &nbsp;|&nbsp; <a href="./hardware_manual_cn.md">简体中文</a>
 
 This document summarizes the hardware resources, communication and debug interfaces, and ADC analog signal input pin definitions of the VUPRS heterogeneous high-speed data processing module.
 
@@ -121,4 +119,5 @@ This `PCIe x8` connector has `2` columns with `49` pins each. In the hardware de
 - [Schematic - Microphone Array Module](./VUPRS-Mic-Array.pdf)
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

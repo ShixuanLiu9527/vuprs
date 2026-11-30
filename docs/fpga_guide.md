@@ -2,9 +2,7 @@
 
 [← Back to home](../README.md)
 
-<p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./fpga_guide_cn.md">简体中文</a>
-</p>
+<b>English</b> &nbsp;|&nbsp; <a href="./fpga_guide_cn.md">简体中文</a>
 
 This document describes the `FPGA`'s `JTAG` connection, the `VIVADO` development flow, the design block diagrams and project supporting resources. RTL source code is available at [vuprs-fpga](https://github.com/ShixuanLiu9527/vuprs-fpga.git).
 
@@ -66,4 +64,5 @@ The `FPGA` hardware design flow is the same as that of all other vendors and onl
 | [vuprs-fpga/jtag](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/jtag) | `FT2232` `EEPROM` configuration tool and `bin` files |
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

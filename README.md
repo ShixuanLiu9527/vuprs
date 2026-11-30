@@ -2,29 +2,25 @@
 
 **Vehicle Underbody Positioning and Recognition System**
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux%20%2F%20ARM64%20%28RK3568%29-lightgrey?style=flat-square" alt="Platform" />
-  <img src="https://img.shields.io/badge/FPGA-Artix--7%20XC7A100T-lightgrey?style=flat-square" alt="FPGA" />
-  <img src="https://img.shields.io/badge/Inference-RKNN%20NPU-lightgrey?style=flat-square" alt="NPU" />
-  <img src="https://img.shields.io/badge/Interface-PCIe%202.0%20XDMA-lightgrey?style=flat-square" alt="Interface" />
-</p>
+<img src="https://img.shields.io/badge/Platform-Linux%20%2F%20ARM64%20%28RK3568%29-lightgrey?style=flat-square" alt="Platform" />
+<img src="https://img.shields.io/badge/FPGA-Artix--7%20XC7A100T-lightgrey?style=flat-square" alt="FPGA" />
+<img src="https://img.shields.io/badge/Inference-RKNN%20NPU-lightgrey?style=flat-square" alt="NPU" />
+<img src="https://img.shields.io/badge/Interface-PCIe%202.0%20XDMA-lightgrey?style=flat-square" alt="Interface" />
 
-<p align="center">
-  <b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a>
-</p>
+<b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a>
 
-VUPRS is an under-vehicle acoustic fault localization and recognition system for high-speed trains. A **16-channel microphone array** picks up the acoustic signal under the vehicle body; an **XC7A100T (Artix-7) FPGA** performs deterministic acquisition, pre-delay, beamforming and FIR filtering; an **RK3568 (ARM64)** SoC estimates the spatial covariance, adapts the beamforming weights, runs **RKNN NPU** fault inference and serves clients over a single TCP port.
+VUPRS is an under-vehicle acoustic fault localization and recognition system. A **16-channel microphone array** picks up the acoustic signal under the vehicle body; an **XC7A100T (Artix-7) FPGA** performs hardware beamforming; an **RK3568 (ARM64)** SoC estimates the spatial covariance, adapts the beamforming weights, runs **RKNN NPU** fault inference and serves clients over a single TCP port.
 
-- **Heterogeneous platform** - RK3568 (ARM64) + XC7A100T (Artix-7) + AD7606 dual ADC, with 16 analog input channels.
-- **Acoustic positioning** - FPGA hardware beamforming and FIR filter bank, plus an FPGA-ARM hybrid beamforming mode.
-- **Fault recognition** - feature extraction, RKNN NPU inference and post-processing.
-- **High-speed interconnect** - PCIe 2.0 XDMA between FPGA and ARM, measured at 810 / 710 MB/s.
-- **Network service** - a single TCP port for JSON control and binary beamforming, scan and inference data.
-
-## System Architecture
+- **Heterogeneous platform** - RK3568 (ARM64) + XC7A100T (Artix-7) + AD7606 dual ADC (16 bits).
+- **Adaptive beamforming** - ARM-side spatial covariance estimation with beamforming weight adaptation.
+- **Fault recognition** - feature extraction, RKNN NPU inference.
+- **High-speed interconnect** - PCIe 2.0 XDMA between FPGA and ARM.
+- **Network service** - a single TCP port for control and binary data.
 
 <div align="center">
   <img src="docs/images/structure.png" alt="VUPRS system architecture" style="width:800px; height:auto;" />
+  <br/>
+  <em>System Architecture</em>
 </div>
 
 - [**FPGA side**](https://github.com/ShixuanLiu9527/vuprs-fpga.git) - multi-channel acquisition and the hardware beamforming chain.
@@ -54,18 +50,21 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system for
 ## Hardware
 
 <div align="center">
-  <img src="docs/images/board.png" alt="Heterogeneous high-speed data processing module" style="width:1000px; height:auto;" />
+  <img src="docs/images/board.png" alt="Heterogeneous high-speed data processing module PCB assembly" style="width:44%; height:auto;" />
+  <img src="docs/images/pcb.png" alt="Heterogeneous high-speed data processing module PCB layout" style="width:44%; height:auto;" />
   <br/>
-  <em>Heterogeneous high-speed data processing module</em>
+  <em>Heterogeneous high-speed data processing module: PCB assembly (left) and layout (right)</em>
 </div>
 
 <div align="center">
-  <img src="docs/images/real-board.jpg" alt="Assembled VUPRS system" style="width:1000px; height:auto;" />
+  <img src="docs/images/range_drag.png" alt="VUPRS client BF waveform with region selection" style="width:44%; height:auto;" />
+  <img src="docs/images/client_heat.png" alt="VUPRS client spatial scan heat map" style="width:44%; height:auto;" />
   <br/>
-  <em>Assembled VUPRS system</em>
+  <em>VUPRS desktop client: BF waveform with region selection (left) and spatial scan heat map (right)</em>
 </div>
 
-Design files: [schematic](./docs/VUPRS-Schematic.pdf) · [PCB](./docs/VUPRS-PCB.pdf) · [microphone array](./docs/VUPRS-Mic-Array.pdf)
+Design files: [Schematic](./docs/VUPRS-Schematic.pdf) · [PCB](./docs/VUPRS-PCB.pdf) · [Microphone array](./docs/VUPRS-Mic-Array.pdf)
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

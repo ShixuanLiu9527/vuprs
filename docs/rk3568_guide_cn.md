@@ -2,9 +2,7 @@
 
 [← 返回项目主页](./README_cn.md)
 
-<p align="center">
-  <a href="./rk3568_guide.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="./rk3568_guide.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
 除了烧录固件, `RK3568` 的操作均在串口终端实现, 请使用 `MobaXterm` 并正确设置并连接串口.
 
@@ -141,4 +139,5 @@ nmcli dev disconnect wlan0
 ```
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

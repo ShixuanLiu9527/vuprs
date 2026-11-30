@@ -4,29 +4,28 @@
 
 高速列车车下声学波束形成故障定位与识别系统
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux%20%2F%20ARM64%20%28RK3568%29-lightgrey?style=flat-square" alt="Platform" />
-  <img src="https://img.shields.io/badge/FPGA-Artix--7%20XC7A100T-lightgrey?style=flat-square" alt="FPGA" />
-  <img src="https://img.shields.io/badge/Inference-RKNN%20NPU-lightgrey?style=flat-square" alt="NPU" />
-  <img src="https://img.shields.io/badge/Interface-PCIe%202.0%20XDMA-lightgrey?style=flat-square" alt="Interface" />
-</p>
+<img src="https://img.shields.io/badge/Platform-Linux%20%2F%20ARM64%20%28RK3568%29-lightgrey?style=flat-square" alt="Platform" />
+<img src="https://img.shields.io/badge/FPGA-Artix--7%20XC7A100T-lightgrey?style=flat-square" alt="FPGA" />
+<img src="https://img.shields.io/badge/Inference-RKNN%20NPU-lightgrey?style=flat-square" alt="NPU" />
+<img src="https://img.shields.io/badge/Interface-PCIe%202.0%20XDMA-lightgrey?style=flat-square" alt="Interface" />
 
-<p align="center">
-  <a href="../README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="../README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
-VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系统. 16 路麦克风阵列拾取车下声学信号; **XC7A100T (Artix-7) FPGA** 负责确定性的采集, 预延迟, 波束形成与 FIR 滤波; **RK3568 (ARM64)** 负责空间协方差估计与权重自适应, 运行 **RKNN NPU** 故障推理, 并通过单端口 TCP 服务对外提供数据.
+VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系统. 16 路麦克风阵列拾取车下声学信号; **XC7A100T (Artix-7) FPGA** 负责确定性的采集, 预延迟与波束形成; **RK3568 (ARM64)** 负责空间协方差估计与权重自适应, 运行 **RKNN NPU** 故障推理, 并通过单端口 TCP 服务对外提供数据.
 
-- **异构平台** - RK3568 (ARM64) + XC7A100T (Artix-7) + AD7606 双通道 ADC, 支持 16 路模拟输入.
-- **声学定位** - FPGA 硬件波束形成与 FIR 滤波器组, 支持 FPGA-ARM 混合波束形成架构.
-- **故障识别** - 特征提取, RKNN NPU 推理与后处理.
-- **高速互联** - FPGA 与 ARM 之间采用 PCIe 2.0 XDMA, 实测读写带宽 810 / 710 MB/s.
-- **网络服务** - 单端口 TCP, 提供 JSON 控制命令与波束形成, 扫描, 推理二进制数据.
+- **异构平台** - RK3568 (ARM64) + XC7A100T (Artix-7) + AD7606 双通道 ADC (16 bit).
+- **声学定位** - FPGA 硬件波束形成, 支持 FPGA-ARM 混合波束形成架构.
+- **自适应波束形成** - ARM 侧估计空间协方差, 支持 MVDR / DCRCB 自适应权重 (以及 CBF), 量化后写入 FPGA FIR 滤波器组.
+- **故障识别** - 特征提取, RKNN NPU 推理.
+- **高速互联** - FPGA 与 ARM 之间采用 PCIe 2.0 XDMA.
+- **网络服务** - 单端口 TCP, 提供控制命令与二进制数据.
 
 ## 系统架构
 
 <div align="center">
   <img src="images/structure.png" alt="VUPRS 系统架构" style="width:1000px; height:auto;" />
+  <br/>
+  <em>系统架构</em>
 </div>
 
 - **FPGA 侧** ([vuprs-fpga](https://github.com/ShixuanLiu9527/vuprs-fpga.git)) - 负责多通道数据采集与硬件波束形成链路.
@@ -56,15 +55,17 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 ## 硬件
 
 <div align="center">
-  <img src="images/board.png" alt="异构高速数据处理模块 PCB" style="width:800px; height:auto;" />
+  <img src="images/board.png" alt="异构高速数据处理模块 PCB 贴片图" style="width:44%; height:auto;" />
+  <img src="images/pcb.png" alt="异构高速数据处理模块 PCB 布局图" style="width:44%; height:auto;" />
   <br/>
-  <em>异构高速数据处理模块 PCB</em>
+  <em>异构高速数据处理模块: PCB 贴片图 (左) 与 PCB 布局图 (右)</em>
 </div>
 
 <div align="center">
-  <img src="images/real-board.jpg" alt="系统硬件实物" style="width:800px; height:auto;" />
+  <img src="images/range_drag.png" alt="VUPRS 上位机 BF 波形与时间段选择" style="width:44%; height:auto;" />
+  <img src="images/client_heat.png" alt="VUPRS 上位机空间扫描热力图" style="width:44%; height:auto;" />
   <br/>
-  <em>系统硬件实物</em>
+  <em>VUPRS 上位机: BF 波形与时间段选择 (左) 和空间扫描热力图 (右)</em>
 </div>
 
 设计文件: [电路原理图](./VUPRS-Schematic.pdf) · [PCB 图纸](./VUPRS-PCB.pdf) · [麦克风阵列](./VUPRS-Mic-Array.pdf)
@@ -77,4 +78,5 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 ```
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_

@@ -2,9 +2,7 @@
 
 [← 返回项目主页](./README_cn.md)
 
-<p align="center">
-  <a href="./fpga_guide.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
-</p>
+<a href="./fpga_guide.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
 
 本文档说明 `FPGA` 的 `JTAG` 连接, `VIVADO` 开发流程, 设计框图与工程辅助资源. RTL 源码见 [vuprs-fpga](https://github.com/ShixuanLiu9527/vuprs-fpga.git).
 
@@ -66,4 +64,5 @@
 | [vuprs-fpga/jtag](https://github.com/ShixuanLiu9527/vuprs-fpga/tree/main/jtag) | `FT2232` `EEPROM` 配置工具与 `bin` 文件 |
 
 ---
-shixuanliu2025
+
+_Shixuan Liu 2025_
