@@ -54,8 +54,8 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system. A 
 </div>
 
 <div align="center">
-  <img src="docs/images/range_drag.png" alt="VUPRS client BF waveform with region selection" style="width:44%; height:auto;" />
-  <img src="docs/images/client_heat.png" alt="VUPRS client spatial scan heat map" style="width:44%; height:auto;" />
+  <img src="docs/images/real_bf.png" alt="VUPRS client BF waveform with region selection" style="width:44%; height:auto;" />
+  <img src="docs/images/real_scan.png" alt="VUPRS client spatial scan heat map" style="width:44%; height:auto;" />
   <br/>
   <em>VUPRS desktop client: BF waveform with region selection (left) and spatial scan heat map (right)</em>
 </div>
