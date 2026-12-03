@@ -59,8 +59,8 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 </div>
 
 <div align="center">
-  <img src="images/range_drag.png" alt="VUPRS 上位机 BF 波形与时间段选择" style="width:44%; height:auto;" />
-  <img src="images/client_heat.png" alt="VUPRS 上位机空间扫描热力图" style="width:44%; height:auto;" />
+  <img src="https://raw.githubusercontent.com/ShixuanLiu9527/vuprs-client/main/doc/images/real_bf.png" alt="VUPRS 上位机 BF 波形与时间段选择" style="width:44%; height:auto;" />
+  <img src="https://raw.githubusercontent.com/ShixuanLiu9527/vuprs-client/main/doc/images/real_scan.png" alt="VUPRS 上位机空间扫描热力图" style="width:44%; height:auto;" />
   <br/>
   <em>VUPRS 上位机: BF 波形与时间段选择 (左) 和空间扫描热力图 (右)</em>
 </div>
