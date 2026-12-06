@@ -1,12 +1,22 @@
-# VUPRS
+<p align="center">
+  <img src="images/logo.svg" alt="VUPRS 标志" width="120" height="120" />
+</p>
 
-**Vehicle Underbody Positioning and Recognition System**
+<h1 align="center">VUPRS</h1>
 
-高速列车车下声学波束形成故障定位与识别系统
+<p align="center"><strong>Vehicle Underbody Positioning and Recognition System</strong></p>
 
-<img src="https://img.shields.io/badge/Platform-Linux%20%2F%20ARM64%20%28RK3568%29-lightgrey?style=flat-square" alt="Platform" /> <img src="https://img.shields.io/badge/FPGA-Artix--7%20XC7A100T-lightgrey?style=flat-square" alt="FPGA" /> <img src="https://img.shields.io/badge/Inference-RKNN%20NPU-lightgrey?style=flat-square" alt="NPU" /> <img src="https://img.shields.io/badge/Interface-PCIe%202.0%20XDMA-lightgrey?style=flat-square" alt="Interface" />
+<p align="center">高速列车车下声学波束形成故障定位与识别系统</p>
 
-<a href="../README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b>
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Linux%20%2F%20ARM64%20%28RK3568%29-lightgrey?style=flat-square" alt="Platform" />
+  <img src="https://img.shields.io/badge/FPGA-Artix--7%20XC7A100T-lightgrey?style=flat-square" alt="FPGA" />
+  <img src="https://img.shields.io/badge/Inference-RKNN%20NPU-lightgrey?style=flat-square" alt="NPU" />
+  <img src="https://img.shields.io/badge/Interface-PCIe%202.0%20XDMA-lightgrey?style=flat-square" alt="Interface" />
+  <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License" />
+</p>
+
+<p align="center"><a href="../README.md">English</a> &nbsp;|&nbsp; <b>简体中文</b></p>
 
 VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系统. 16 路麦克风阵列拾取车下声学信号; **XC7A100T (Artix-7) FPGA** 负责确定性的采集, 预延迟与波束形成; **RK3568 (ARM64)** 负责空间协方差估计与权重自适应, 运行 **RKNN NPU** 故障推理, 并通过单端口 TCP 服务对外提供数据.
 
@@ -20,7 +30,7 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 ## 系统架构
 
 <div align="center">
-  <img src="images/structure.png" alt="VUPRS 系统架构" style="width:1000px; height:auto;" />
+  <img src="images/structure.png" alt="VUPRS 系统架构" width="1000" />
   <br/>
   <em>系统架构</em>
 </div>
@@ -52,27 +62,20 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 ## 硬件
 
 <div align="center">
-  <img src="images/board.png" alt="异构高速数据处理模块 PCB 贴片图" style="width:44%; height:auto;" />
-  <img src="images/pcb.png" alt="异构高速数据处理模块 PCB 布局图" style="width:44%; height:auto;" />
+  <img src="images/board.png" alt="异构高速数据处理模块 PCB 贴片图" width="44%" />
+  <img src="images/pcb.png" alt="异构高速数据处理模块 PCB 布局图" width="44%" />
   <br/>
   <em>异构高速数据处理模块: PCB 贴片图 (左) 与 PCB 布局图 (右)</em>
 </div>
 
 <div align="center">
-  <img src="images/real_bf.png" alt="VUPRS 上位机 BF 波形与时间段选择" style="width:44%; height:auto;" />
-  <img src="images/real_scan.png" alt="VUPRS 上位机空间扫描热力图" style="width:44%; height:auto;" />
+  <img src="images/real_bf.png" alt="VUPRS 上位机 BF 波形与时间段选择" width="44%" />
+  <img src="images/real_scan.png" alt="VUPRS 上位机空间扫描热力图" width="44%" />
   <br/>
   <em>VUPRS 上位机: BF 波形与时间段选择 (左) 和空间扫描热力图 (右)</em>
 </div>
 
 设计文件: [电路原理图](./VUPRS-Schematic.pdf) · [PCB 图纸](./VUPRS-PCB.pdf) · [麦克风阵列](./VUPRS-Mic-Array.pdf)
-
-## 仓库结构
-
-```text
-├── docs/           # 手册, 设计图纸, 图片与中文 README
-└── LICENSE         # MIT License
-```
 
 ---
 
