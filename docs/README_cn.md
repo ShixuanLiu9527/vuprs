@@ -77,17 +77,6 @@ VUPRS 是面向高速列车的车下声学波束形成故障定位与识别系�
 
 设计文件: [电路原理图](./VUPRS-Schematic.pdf) · [PCB 图纸](./VUPRS-PCB.pdf) · [麦克风阵列](./VUPRS-Mic-Array.pdf)
 
-## 仓库结构
-
-```text
-├── docs/           # 手册, 设计图纸, 图片与中文 README
-└── LICENSE         # MIT License
-```
-
-## 许可证
-
-本项目采用 [MIT License](../LICENSE) 许可协议.
-
 ---
 
 _Shixuan Liu 2025_

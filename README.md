@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/logo.svg" alt="VUPRS logo" width="120" height="120" />
+  <img src="docs/images/logo.svg" alt="VUPRS logo" width="150" height="150" />
 </p>
 
 <h1 align="center">VUPRS</h1>
@@ -71,10 +71,6 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system. A 
 </div>
 
 Design files: [Schematic](./docs/VUPRS-Schematic.pdf) · [PCB](./docs/VUPRS-PCB.pdf) · [Microphone array](./docs/VUPRS-Mic-Array.pdf)
-
-## License
-
-Released under the [MIT License](./LICENSE).
 
 ---
 
