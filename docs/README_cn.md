@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/logo.svg" alt="VUPRS 标志" width="120" height="120" />
+  <img src="images/logo_darkgray.svg" alt="VUPRS 标志" width="120" height="120" />
 </p>
 
 <h1 align="center">VUPRS</h1>
