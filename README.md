@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/logo.svg" alt="VUPRS logo" width="150" height="150" />
+  <img src="docs/images/logo.svg" alt="VUPRS logo" width="120" height="120" />
 </p>
 
 <h1 align="center">VUPRS</h1>
@@ -56,21 +56,27 @@ VUPRS is an under-vehicle acoustic fault localization and recognition system. A 
 
 ## Hardware
 
+- **Heterogeneous high-speed data processing module**  
+  - Design files: [Schematic](./docs/VUPRS-Schematic.pdf) · [PCB](./docs/VUPRS-PCB.pdf) · [MIC-Arr](./docs/VUPRS-Mic-Array.pdf)
+
 <div align="center">
   <img src="docs/images/board.png" alt="Heterogeneous high-speed data processing module PCB assembly" width="44%" />
   <img src="docs/images/pcb.png" alt="Heterogeneous high-speed data processing module PCB layout" width="44%" />
-  <br/>
-  <em>Heterogeneous high-speed data processing module: PCB assembly (left) and layout (right)</em>
 </div>
+<p align="center">PCB assembly (left) and layout (right)</p>
+<p align="center">
+  <img src="docs/images/mic_arr.png" alt="Mic arrays" width="44%" />
+</p>
+<p align="center">Microphone array</p>
+
+- **VUPRS desktop client**
+  - See [VUPRS Client Releases](https://github.com/ShixuanLiu9527/vuprs-client/releases) for software.  
 
 <div align="center">
   <img src="docs/images/real_bf.png" alt="VUPRS client BF waveform with region selection" width="44%" />
   <img src="docs/images/real_scan.png" alt="VUPRS client spatial scan heat map" width="44%" />
-  <br/>
-  <em>VUPRS desktop client: BF waveform with region selection (left) and spatial scan heat map (right)</em>
 </div>
-
-Design files: [Schematic](./docs/VUPRS-Schematic.pdf) · [PCB](./docs/VUPRS-PCB.pdf) · [Microphone array](./docs/VUPRS-Mic-Array.pdf)
+<p align="center">BF waveform with region selection (left) and spatial scan heat map (right)</p>
 
 ---
 
